@@ -147,7 +147,7 @@ const MOD={"assordante":[[[0.55,0.36,-0.56,0.32,0.5,0.67,-0.59,0.68,0.01,-0.01],
 const M_={
  fendente:{n:'Fendente',g:'La mano della spada in alto, poi giù',c:'#ffd9a0',t:'lama',d:2,v:1,fx:'lama'},
  taglio:{n:'Taglio di lato',g:'La mano della spada attraversa il busto',c:'#ffe9c8',t:'lama',d:2,v:.92,fx:'lama'},
- devastatore:{n:'Devastatore',g:'Calcio di lato, o colpo girato',c:'#ff9a5c',t:'lama',d:3,v:1.05,fx:'lama',gr:1.45},
+ devastatore:{n:'Devastatore',g:'Un calcio, anche basso, o colpo girato',c:'#ff9a5c',t:'lama',d:3,v:1.05,fx:'lama',gr:1.45},
  freccia:{n:'Freccia',g:'Braccio di lato, tira e lascia subito',c:'#d9f2b4',t:'freccia',d:2,v:1.05,fx:'freccia'},
  mirato:{n:'Tiro mirato',g:'Tieni la mira 3 secondi, poi tira',c:'#8dffa8',t:'freccia',d:3,v:1.18,fx:'freccia',gr:1.3,pf:1},
  lama:{n:'Lama corta',g:'Taglio rapido in diagonale',c:'#c9f0dc',t:'lama',d:2,v:1.08,fx:'lama',gr:.8},
@@ -280,7 +280,10 @@ const leggi=(L,x)=>{const T=x.T,H=L.H,ha=i=>L.ids.has(i);if(!L.t0)L.t0=T;H.push(
   if(!arco&&L.mira&&T-L.mira>0){L.persa=(L.persa||0)+1;if(L.persa>4){L.mira=0;L.persa=0}}else L.persa=0;
   if(!arco&&!L.mira&&Math.max(g[0].ds,g[1].ds)>1.25&&piccov>4)return esito('lama',piccov,(g[0].ds>g[1].ds?g[0].lx:g[1].lx)>0?'s':'d')}
  if(ha('fendente')){
-  if(tenuto(L,'calcio',Math.abs(x.cav[0])>.5,T,60))return esito('devastatore');
+  // calcio: una gamba si alza rispetto a come stavi fermo. Basta anche basso, di lato o in avanti
+  const med=i=>{const a=H.map(h=>h.cav[i]).sort((p,r)=>p-r);return a[a.length>>1]},cv=Math.abs(x.cav[0]-med(0)),gi=Math.abs(x.cav[1]-med(1));
+  if(cv>.45||gi>.36||tenuto(L,'calcio',cv>.24&&gi>.17||gi>.27,T,50))return esito('devastatore');
+  if(cv>.2&&gi>.13)L.gamba=T;if(L.gamba&&T-L.gamba<260)return null; // la gamba sta salendo: non leggere le braccia
   if(tenuto(L,'giro',x.sp<.03&&W9.some(h=>h.sp>.45),T,60))return esito('devastatore');
   for(const s of[0,1])if(g9[s].alto>.48&&g9[s].giu>.62&&Math.min(...W.map(h=>mano(h,s).y))<=mano(x,s).y+.25)return{...esito('fendente'),h:g9[1-s].ds<g9[s].ds*.45?s:null};
   for(const s of[0,1])if(Math.abs(g[s].lx)>1.15&&g9[s].alto<.48)return{...esito('taglio',piccov,g[s].lx>0?'s':'d'),h:g[1-s].ds<g[s].ds*.45?s:null};
@@ -375,7 +378,7 @@ const risolvi=()=>{let v=conLato(valuta(G.inc,G.dif,CLA[1-G.att]),G.inc,G.dif,G.
  fer[d]=Math.min(MAX,fer[d]+dan);if(D&&D.cura){ric[d]=3;if(fer[d]<MAX&&fer[d]>0){fer[d]--;cu=1}}if(rif)fer[a]=Math.min(MAX,fer[a]+1);
  let salta=false;if(v<1){if(g.inc==='assordante')sta[d]=Math.max(0,sta[d]-2);if(g.inc==='sonno')len[d]=1;if(g.inc==='danza')salta=true}
  vai('esito',{fer,par,ric,len,sta,es:{v,rif,cu,dan,salta,mal:vl<v0,corto},T:3})};
-const passo=dt=>{const g=G;g.t+=dt;if(flusso&&g.fase==='scegli'&&!g.aiuto&&g.t>5&&mio(g.att)&&!(modo==='prova'&&g.att)){g.aiuto=1;$('p',dire).textContent='Non riconosco il gesto. Fallo più ampio e tienilo un attimo, oppure tocca il pulsante.'}if(g.fase!=='scegli')g.aiuto=0;if(modo==='allena'){stato();if(g.fase==='volo'&&g.t>=g.T&&scenaF)scenaF()}if(!host||modo==='allena')return;const a=g.att,d=1-a;
+const passo=dt=>{const g=G;g.t+=dt;if(flusso&&g.fase==='scegli'&&!g.aiuto&&g.t>5&&mio(g.att)&&!(modo==='prova'&&g.att)){g.aiuto=1;const o_=M[g.att],pi=o_.pt&&[27,28].every(i=>o_.pt[i].v>.35&&o_.pt[i].y<1.02);$('p',dire).textContent=!CLASSI[CLA[g.att]].busto&&!pi?'Non vedo i piedi: allontanati un po\', così prendo anche il calcio.':'Non riconosco il gesto. Fallo più ampio e tienilo un attimo, oppure tocca il pulsante.'}if(g.fase!=='scegli')g.aiuto=0;if(modo==='allena'){stato();if(g.fase==='volo'&&g.t>=g.T&&scenaF)scenaF()}if(!host||modo==='allena')return;const a=g.att,d=1-a;
  if(g.fase==='via'&&g.t>g.T)vai('scegli',{T:12});
  else if(g.fase==='scegli'){if(modo==='prova'&&a===1&&g.t>1.8){const L=lista(1,0).filter(i=>i!==g.ult[1]);agisci(1,L[Math.random()*L.length|0],{vel:Math.random()<.5?0:Math.random()*2.2|0})}else if(g.t>g.T)vai('nulla',{T:1.8})}
  else if(g.fase==='volo'){if(modo==='prova'&&d===1&&!g.dif&&!g.fermo&&g.t>g.T*.6){const L=lista(1,1).filter(i=>libera(1,i)),b=giuste(CLA[1],g.inc).filter(i=>libera(1,i));if(g.finto&&Math.random()<.4)g.fermo=1;else agisci(1,Math.random()<.35&&b.length?b[0]:L[Math.random()*L.length|0])}
