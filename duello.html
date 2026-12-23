@@ -287,13 +287,23 @@ const leggi=(L,x)=>{const T=x.T,H=L.H,ha=i=>L.ids.has(i);if(!L.t0)L.t0=T;H.push(
  const ora=ms=>H.filter(h=>T-h.T<=ms),D=mano(x,0),S=mano(x,1),nz=-x.naso,W=ora(700),W9=ora(900),sh=x.f[8];
  const gir=(s,w)=>{const P=w.map(h=>mano(h,s)),c=P[P.length-1];let alto=-9,ta=0,lx=0,ds=0;P.forEach((p,i)=>{if(p.y>alto){alto=p.y;ta=i}});for(const p of P){if(Math.abs(c.x-p.x)>Math.abs(lx))lx=c.x-p.x;ds=Math.max(ds,Math.hypot(c.x-p.x,c.y-p.y))}return{alto,giu:alto-c.y,lx,ds}};
  const piccov=Math.max(...W9.map(h=>h.v)),esito=(id,v=piccov,la='')=>({id,v,la});L.car=0;
- if(T-L.t0<(L.cambio?260:350))return null;
+ if(T-L.t0<(L.combo?90:L.cambio?260:350))return null;
  const g=[gir(0,W),gir(1,W)],g9=[gir(0,W9),gir(1,W9)],vic=Math.hypot(D.x-S.x,D.y-S.y);
  // --- armi: regole sul corpo ---
  if(ha('freccia')){let arco=false;for(const s of[0,1]){const A=mano(x,s),B=mano(x,1-s);if(A.o>.62&&A.y>-.4&&A.y<.75&&B.y>-.45&&B.y<.65){arco=true;
     const tira=B.o>.22&&ora(1500).some(h=>mano(h,s).o>.55&&mano(h,1-s).o<B.o-.3);if(!L.mira)L.mira=T;const ms=T-L.mira;L.car=Math.min(1,ms/2900);if(tira&&ms>150)return esito(ms>=2900?'mirato':'freccia',piccov,s?'d':'s')}}
   if(!arco&&L.mira&&T-L.mira>0){L.persa=(L.persa||0)+1;if(L.persa>4){L.mira=0;L.persa=0}}else L.persa=0;
   if(!arco&&!L.mira&&Math.max(g[0].ds,g[1].ds)>1.25&&piccov>4)return esito('lama',piccov,(g[0].ds>g[1].ds?g[0].lx:g[1].lx)>0?'s':'d')}
+ // secondo e terzo colpo di una combo: la mano e' gia' in movimento, contano solo le spazzate nuove
+ if(L.combo&&(ha('fendente')||ha('taglio')||ha('devastatore'))){
+  const V=ora(620),lung=H.filter(h=>h.T>=L.t0),muove=x.v>1.2||D.y>.1||S.y>.1;
+  for(const s of[0,1]){const P=lung.map(h=>mano(h,s)),c=P[P.length-1],Q=V.map(h=>mano(h,s));
+   if(ha('fendente')){let k=0;P.forEach((p,i)=>{if(p.y>P[k].y)k=i});const sale=L.combo!=='fendente'||P.slice(0,k).some(p=>p.y<P[k].y-.4);if(sale&&P[k].y>.36&&P[k].y-c.y>.5&&c.y<.2)return{...esito('fendente'),h:null}}
+   if(ha('taglio')){let b=Q[0],bi=0;Q.forEach((p,i)=>{if(Math.abs(c.x-p.x)>Math.abs(c.x-b.x)){b=p;bi=i}});const calmo=lung.some(h=>h.v<1.6&&h.T<=V[bi].T+90);const lx=c.x-b.x,dy=Math.abs(c.y-b.y),dir=lx>0?'s':'d',stesso=L.combo==='taglio';
+    if(Math.abs(lx)>(stesso?.95:.72)&&calmo&&c.y-b.y<.3&&V[bi].T>=L.t0-1&&dy<Math.abs(lx)*.85&&c.y>-1.05&&c.y<.5&&(!stesso||dir!==L.cdir&&T-L.t0>160)&&Math.max(...V.map(h=>h.v))>(stesso?3:2)&&x.v<Math.max(...V.map(h=>h.v))*.55&&!(c.y<-.62&&c.o>.25&&c.o<.85))return{...esito('taglio',piccov,dir),h:null}}
+   if(ha('devastatore')){const e=h=>({x:h.f[s*2],y:-h.f[s*2+1]}),E=e(x),sp=(s?-1:1)*.33,mv=Math.max(...lung.filter(h=>T-h.T<700).map(e).map(p=>Math.hypot(p.x-E.x,p.y-E.y)));
+    if(tenuto(L,'gomito'+s,E.y>-.14&&Math.hypot(c.x-sp,c.y)<.5&&c.y<.3&&Math.hypot(c.x-E.x,c.y-E.y)<.6&&mv>.42&&mano(x,1-s).y<.3&&c.y-Math.min(...ora(200).map(h=>mano(h,s).y))<.2,T,70))return esito('devastatore')}}
+  L.car=muove?.5:0;return null}
  if(ha('fendente')){
   // calcio: una gamba si alza rispetto a come stavi fermo. Basta anche basso, di lato o in avanti
   const med=i=>{const a=H.map(h=>h.cav[i]).sort((p,r)=>p-r);return a[a.length>>1]},cv=Math.abs(x.cav[0]-med(0)),gi=Math.abs(x.cav[1]-med(1));
@@ -301,7 +311,7 @@ const leggi=(L,x)=>{const T=x.T,H=L.H,ha=i=>L.ids.has(i);if(!L.t0)L.t0=T;H.push(
   if(cv>.2&&gi>.13)L.gamba=T;if(L.gamba&&T-L.gamba<260)return null; // la gamba sta salendo: non leggere le braccia
   // gomitata: avambraccio piegato, il gomito sale all'altezza della spalla e scatta
   for(const s of[0,1]){const e=h=>({x:h.f[s*2],y:-h.f[s*2+1]}),E=e(x),w=mano(x,s),P=ora(650).map(e),mv=Math.max(...P.map(p=>Math.hypot(p.x-E.x,p.y-E.y))),sp=(s?-1:1)*.33;
-   if(tenuto(L,'gomito'+s,E.y>-.2&&Math.hypot(w.x-sp,w.y)<.52&&w.y<.36&&Math.hypot(w.x-E.x,w.y-E.y)<.62&&mv>.4&&mano(x,1-s).y<.3,T,45))return esito('devastatore')}
+   if(tenuto(L,'gomito'+s,E.y>-.2&&Math.hypot(w.x-sp,w.y)<.52&&w.y<.36&&Math.hypot(w.x-E.x,w.y-E.y)<.62&&mv>.4&&mano(x,1-s).y<.3&&w.y-Math.min(...ora(200).map(h=>mano(h,s).y))<.2,T,45))return esito('devastatore')}
   if(tenuto(L,'giro',x.sp<.03&&W9.some(h=>h.sp>.45),T,60))return esito('devastatore');
   for(const s of[0,1])if(g9[s].alto>.48&&g9[s].giu>.62&&Math.min(...W.map(h=>mano(h,s).y))<=mano(x,s).y+.25)return{...esito('fendente'),h:g9[1-s].ds<g9[s].ds*.45?s:null};
   for(const s of[0,1])if(Math.abs(g[s].lx)>1.15&&g9[s].alto<.48)return{...esito('taglio',piccov,g[s].lx>0?'s':'d'),h:g[1-s].ds<g[s].ds*.45?s:null};
@@ -372,7 +382,7 @@ const entra=()=>{const g=G,a=g.att,d=1-a;M.forEach(m=>{m.car=0;m.L=null});testa(
  if(g.fase==='via'){dillo('Preparatevi',gara()?'Al via, attacca chi è più veloce.':'Comincia '+(io_(a)?'tu':nm(a))+'.');suona('via')}
  if(g.fase==='scegli'&&g.libero){const st=[0,1].find(p=>g.stop[p]>2);dillo(st!=null&&g.stop[st]>3?(io_(st)?'Tocca all\'altro':'Tocca a '+(io_(1-st)?'te':nm(1-st)))+'!':'Attacca per primo!',st!=null&&g.stop[st]>3?'Dopo quattro attacchi di fila si cambia.':st!=null&&mio(st)&&modo==='rete'?'Sei ancora stordito: aspetta un attimo.':'Il più veloce attacca, l\'altro si difende.')}
  if(g.fase==='scegli'&&!g.libero)dillo(io_(a)?'Attacca!':nm(a)+' attacca',mio(a)?(g.sta[a]<1?'Sei senza fiato: i colpi veloci non ti riescono.':g.par[a]>=2?'Due parate di fila: questo colpo fa più male!':'Fai uno dei gesti qui sotto.'):'Preparati a difenderti.');
- if(g.fase==='combo'){const ids=g.coda.map(x=>x.id),S=dopo(CLA[a],ids);dillo(io_(a)||modo==='locale'?(ids.length>1?'Ancora!':'Combo?'):nm(a)+' prepara una combo',mio(a)?M_[ids[ids.length-1]].n+' pronto. Aggiungi subito: '+S.map(i=>M_[i].n).join(', ')+'.':'Tieniti pronto.');suona('ok')}
+ if(g.fase==='combo'){const ids=g.coda.map(x=>x.id),S=dopo(CLA[a],ids);dillo(io_(a)||modo==='locale'?(ids.length>1?'Ancora!':'Combo?'):nm(a)+' prepara una combo',mio(a)?M_[ids[ids.length-1]].n+' pronto. Aggiungi subito: '+S.map(i=>M_[i].n).join(', oppure ')+'.':'Tieniti pronto.');suona('ok')}
  if(g.fase==='volo'){const f=!!g.finto,x=M_[f&&!io_(a)?g.finto:g.inc],pre=g.nome?g.nome+(g.di>1?' '+(g.giro+1)+' di '+g.di:'')+'. ':'',vl=g.vel===2?' Veloce!':'';dillo((io_(a)?'Lanci: ':'Arriva: ')+x.n+(io_(a)||f?'':DOVE[g.la]||''),(io_(a)&&f?'Cambia aspetto mentre vola.':io_(d)?'Difenditi!':modo==='locale'?nm(d)+', difenditi!':nm(d)+' si difende.')+vl+(pre?' '+pre:''),f&&!io_(a));
   if(modo==='prova'&&d===0){const Bu=giuste(CLA[0],g.inc).filter(i=>libera(0,i)),Bn=Bu.filter(i=>i!==consiglio),b=(Bn.length?Bn:Bu)[Math.random()*(Bn.length||Bu.length)|0];consiglio=b||consiglio;$('p',dire).textContent=g.inc==='illusione'?'Trema: è finta. Resta fermo!':b?'Prova con: '+M_[b].n+'.':'Difenditi!';if(pre)$('p',dire).textContent=pre+$('p',dire).textContent}
   if(g.tr==='fantasma'&&!io_(a))dillo('Non si vede niente...','Colpo fantasma. Sta arrivando: preparati!');if(g.tr==='sospeso'&&!io_(a))$('p',dire).textContent+=' Si ferma a mezz\'aria, poi scatta!';
@@ -402,7 +412,7 @@ const agisci2=(p,id,la,vel)=>{const g=G;
  if(attacca(g)&&p===g.att){const primi=g.fase==='combo'?g.coda:[],nuova=[...primi,{id,la,vel}],c=CLA[p],ids=nuova.map(x=>x.id);
   if(primi.length&&!dopo(c,primi.map(x=>x.id)).includes(id))return;
   const S=nuova.length===2&&segreto(c,ids[0],ids[1]);
-  if(!S&&dopo(c,ids).length&&g.sta[p]>=nuova.length)return vai('combo',{coda:nuova,T:1.6});
+  if(!S&&dopo(c,ids).length&&g.sta[p]>=nuova.length)return vai('combo',{coda:nuova,T:1.8});
   return parti(nuova,S)}};
 const agisci=(p,id,o={})=>{const g=G;if(!g||!vivo||!M_[id])return;
  if(modo==='allena')return prendiAllena(id);
@@ -456,7 +466,7 @@ const visti=(p,q,zona2)=>{const lm=q.poseLandmarks,o=M[p],T=performance.now();if
  const asp=zona2?vio.videoWidth/2/vio.videoHeight:vio.videoWidth/vio.videoHeight,mx_=k=>zona2?1-((p===0?.5:0)+k/2):1-k;o.visto=T;o.pt=lm.map(m=>({x:mx_(m.x),y:m.y,v:m.visibility??1}));
  const C=KP.map(i=>[lm[i].x*asp,lm[i].y]),an=Math.min(lm[23].visibility??1,lm[24].visibility??1),fu=Math.max(lm[23].y,lm[24].y);if(an<.55||fu>.99){const sx=(C[1][0]+C[2][0])/2,sy=(C[1][1]+C[2][1])/2,w=Math.hypot(C[1][0]-C[2][0],C[1][1]-C[2][1]);C[7]=[sx+w*.33,sy+w/.66];C[8]=[sx-w*.33,sy+w/.66]}const x=osserva(OC[p],C,T);o.oss=x;o.asp=asp;
  const w=lm[15].y<lm[16].y?15:16;o.x=o.pt[w].x;o.y=o.pt[w].y;o.tr.push({T,l:[o.pt[15],o.pt[16]].map(a=>({x:a.x,y:a.y}))});while(o.tr.length&&T-o.tr[0].T>420)o.tr.shift();
- o.car=0;if(vivo&&attivo()===p&&(G.fase==='allena'||!G.dif||mio(p)&&G.t<G.T)){const gu=G.fase==='volo'&&(G.dif==='parata'||G.dif==='scudo'),dif=G.fase==='allena'?G.al.dif:G.fase==='volo';if(!o.L){const ci=G.fase==='combo'?dopo(CLA[p],G.coda.map(x=>x.id)):null;o.L=Lettore(lista(p,dif).filter(i=>G.fase==='allena'||(ci?ci.includes(i):libera(p,i)&&(!dif||!G.dif||i!==G.dif&&!(gu&&(i==='parata'||i==='scudo'))))),MOD);o.L.spada=o.spada??1;if(ci||G.fase==='volo'&&G.dif){o.L.soglia=.23;o.L.cambio=1}}
+ o.car=0;if(vivo&&attivo()===p&&(G.fase==='allena'||!G.dif||mio(p)&&G.t<G.T)){const gu=G.fase==='volo'&&(G.dif==='parata'||G.dif==='scudo'),dif=G.fase==='allena'?G.al.dif:G.fase==='volo';if(!o.L){const ci=G.fase==='combo'?dopo(CLA[p],G.coda.map(x=>x.id)):null;o.L=Lettore(lista(p,dif).filter(i=>G.fase==='allena'||(ci?ci.includes(i):libera(p,i)&&(!dif||!G.dif||i!==G.dif&&!(gu&&(i==='parata'||i==='scudo'))))),MOD);o.L.spada=o.spada??1;if(ci||G.fase==='volo'&&G.dif){o.L.soglia=.23;o.L.cambio=1;if(ci&&CLA[p]==='combattente'){const u=G.coda[G.coda.length-1];o.L.combo=u.id;o.L.cdir=u.la}}}
   const e=leggi(o.L,x);o.car=o.L.car;if(e){if(e.h!=null){if(e.h===(o.spada??1))o.cambio=0;else if((o.cambio=(o.cambio||0)+1)>1){o.spada=e.h;o.cambio=0}}o.L=null;let la=e.la;if(BARRIERE.has(e.id)){const c=[mano(x,0),mano(x,1)].filter(a=>a.y>-.4),mx=c.length?c.reduce((a,h)=>a+h.x,0)/c.length:0;la=mx>.3?'s':mx<-.3?'d':'x'}else if(e.id==='fuoco')la=x.S&&mano(x,0).y>mano(x,1).y?'d':'s';agisci(p,e.id,{la,vel:passoDi(p,e.id,e.v)})}}
  // spada e scudo restano vivi fino all'impatto: conta dove li tieni quando arriva il colpo
  if(vivo&&G.fase==='volo'&&1-G.att===p&&mio(p)&&modo!=='allena'&&(G.dif==='parata'||G.dif==='scudo')&&G.ld){const q=guardia(x,o.spada??1),n=q?q.id+q.la:'';if(!q||n===G.dif+G.ld)o.gn='';else if(o.gn!==n){o.gn=n;o.gt=T}else if(T-o.gt>90){o.gn='';sposta(q.id,q.la);if(modo==='rete')manda(host?{k:'d',s:q.id,la:q.la}:{k:'l',s:q.id,la:q.la})}}
