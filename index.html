@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Il Richiamo degli Eterni — Gioco di Ruolo Narrativo</title>
 <meta name="description" content="Il Richiamo degli Eterni: gioco di ruolo narrativo italiano. Forgia il tuo eroe, gioca online, scarica le schede e unisciti alla community.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
+/* caratteri ospitati nel sito: nessuna richiesta a Google */
+@font-face{font-family:'Cinzel';font-weight:500;font-style:normal;font-display:swap;src:url(caratteri/cinzel-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:700;font-style:normal;font-display:swap;src:url(caratteri/cinzel-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:900;font-style:normal;font-display:swap;src:url(caratteri/cinzel-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel Decorative';font-weight:700;font-style:normal;font-display:swap;src:url(caratteri/cinzel-decorative-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel Decorative';font-weight:900;font-style:normal;font-display:swap;src:url(caratteri/cinzel-decorative-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:400;font-style:normal;font-display:swap;src:url(caratteri/eb-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:500;font-style:normal;font-display:swap;src:url(caratteri/eb-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:400;font-style:italic;font-display:swap;src:url(caratteri/eb-garamond-latin-400-italic.woff2) format('woff2')}
 :root{
   --abisso:#060505;
   --abisso-2:#0f0c0d;
@@ -316,6 +322,9 @@ fieldset legend{
 }
 .privacy-dettaglio summary::before{content:"✦ "}
 .privacy-dettaglio p{margin-top:.8rem}
+.privacy-dettaglio a,.nota-esterna a,.nota-lore a{color:var(--oro-chiaro)}
+.nota-esterna{margin-bottom:1rem;font-size:1rem}
+.nota-lore{color:var(--pergamena-dim);margin-bottom:1.6rem}
 .conferma{
   margin-top:1.2rem;padding:1rem 1.2rem;border:1px solid var(--oro);
   color:var(--oro-chiaro);background:rgba(201,162,39,.08);font-style:italic;
@@ -600,6 +609,7 @@ footer a{color:var(--pergamena-dim)}
 <section id="lore" aria-labelledby="titolo-lore">
   <div class="titolo-sezione"><span class="rombo" aria-hidden="true"></span><h2 id="titolo-lore">La Lore</h2><div class="filo" aria-hidden="true"></div></div>
   <p class="descrizione-sezione">Frammenti video dal mondo di gioco: racconti, atmosfere e momenti dal tavolo, direttamente dal canale.</p>
+  <p class="nota-lore">I video sono su YouTube: partono solo quando premi play. <a href="privacy.html#esterni">Informativa privacy</a></p>
   <div class="video-griglia">
     <div class="video-riquadro video-principale">
       <div class="video-testata">
@@ -796,13 +806,14 @@ footer a{color:var(--pergamena-dim)}
 
       <div class="gdpr">
         <input type="checkbox" id="po-gdpr" name="gdpr" required aria-required="true">
-        <label for="po-gdpr">Ho letto l'informativa privacy e acconsento al trattamento dei miei dati personali al solo fine di gestire questa richiesta di pre-ordine, ai sensi del Regolamento (UE) 2016/679 (GDPR).</label>
+        <label for="po-gdpr">Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy<span class="visualmente-nascosto"> (si apre in una nuova scheda)</span></a>. I miei dati servono solo a gestire questa richiesta di pre-ordine.</label>
       </div>
       <button class="bottone" id="po-invia" type="submit" disabled>Invia la Richiesta</button>
       <p class="conferma" id="po-conferma" role="status">✦ Si aprirà il tuo programma di posta con il messaggio già pronto: premi "Invia" per completare il pre-ordine. Se non si apre nulla, scrivi direttamente a <strong>papurellofabio@gmail.com</strong>.</p>
       <details class="privacy-dettaglio">
-        <summary>Informativa privacy (art. 13 GDPR)</summary>
-        <p><strong>Titolare del trattamento:</strong> Fabio Papurello — papurellofabio@gmail.com. <strong>Finalità:</strong> i dati forniti (nome, email, indirizzo se compilato, note) sono trattati esclusivamente per gestire la richiesta di pre-ordine e l'eventuale spedizione. <strong>Base giuridica:</strong> consenso (art. 6.1.a GDPR) e misure precontrattuali (art. 6.1.b). <strong>Conservazione:</strong> i dati sono conservati per il tempo necessario a evadere la richiesta e comunque non oltre 24 mesi. <strong>Destinatari:</strong> nessuna comunicazione a terzi; nessuna profilazione. <strong>Diritti:</strong> puoi esercitare in qualsiasi momento i diritti di accesso, rettifica, cancellazione (art. 17), portabilità (art. 20) e revoca del consenso scrivendo a papurellofabio@gmail.com. Hai inoltre diritto di reclamo al Garante per la protezione dei dati personali.</p>
+        <summary>In breve: come uso i tuoi dati</summary>
+        <p>Il titolare è Fabio Papurello, papurellofabio@gmail.com. Uso nome, email, indirizzo e note solo per gestire il pre-ordine e l'eventuale spedizione. Li conservo per non più di 24 mesi, salvo gli obblighi di legge se acquisti. Non li uso per pubblicità e non li vendo. Puoi chiedermi in ogni momento di vederli, correggerli o cancellarli.</p>
+        <p><a href="privacy.html">Leggi l'informativa completa</a></p>
       </details>
     </form>
   </div>
@@ -828,7 +839,8 @@ footer a{color:var(--pergamena-dim)}
   <div class="discord-riquadro">
     <h3>Il server dal vivo</h3>
     <div class="discord-wrap">
-      <iframe src="https://discord.com/widget?id=1298203123210260480&amp;theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" title="Widget del server Discord de Il Richiamo degli Eterni" loading="lazy"></iframe>
+      <p class="nota-esterna">Mostra chi è online adesso. Se lo carichi, Discord riceve il tuo indirizzo IP e può usare cookie. <a href="privacy.html#esterni">Informativa privacy</a></p>
+      <button type="button" class="bottone spettro" id="discord-carica">Carica il riquadro Discord</button>
     </div>
   </div>
 </section>
@@ -846,6 +858,7 @@ footer a{color:var(--pergamena-dim)}
         <button type="button" class="bottone" id="duello-entra">Entra nell'arena</button>
         <a class="bottone spettro" href="duello.html">A schermo intero</a>
       </div>
+      <p class="nota-lore" style="margin:1.2rem 0 0"><a href="privacy.html#duello">Che cosa succede con la webcam</a></p>
     </div>
   </div>
   <div class="duello-arena" id="duello-arena" hidden></div>
@@ -857,7 +870,8 @@ footer a{color:var(--pergamena-dim)}
   <p class="motto">Gli Eterni attendono</p>
   <p class="rune" aria-hidden="true">✦ ⛧ ✦</p>
   <p>© 2026 Il Richiamo degli Eterni — Gioco di ruolo narrativo di Fabio Papurello. Tutti i diritti riservati.<br>
-  Contatti: <a href="mailto:papurellofabio@gmail.com">papurellofabio@gmail.com</a></p>
+  Contatti: <a href="mailto:papurellofabio@gmail.com">papurellofabio@gmail.com</a><br>
+  <a href="privacy.html">Informativa privacy e cookie</a></p>
 </footer>
 
 <script>
@@ -939,7 +953,7 @@ footer a{color:var(--pergamena-dim)}
       'Formato: ' + formato + '\n' +
       (note ? 'Note: ' + note + '\n' : '') +
       '------------------------------------------------------------\n' +
-      'Consenso privacy (GDPR): SI — prestato il ' + new Date().toLocaleDateString('it-IT') + '\n';
+      'Informativa privacy letta il ' + new Date().toLocaleDateString('it-IT') + '\n';
 
     window.location.href = 'mailto:papurellofabio@gmail.com'
       + '?subject=' + encodeURIComponent(oggetto)
@@ -950,11 +964,25 @@ footer a{color:var(--pergamena-dim)}
   });
 
   // video della lore: carica l'iframe solo al click sulla miniatura
+  // il riquadro Discord si carica solo se lo chiede il visitatore
+  document.getElementById('discord-carica').addEventListener('click', function(){
+    var d = document.createElement('iframe');
+    d.src = 'https://discord.com/widget?id=1298203123210260480&theme=dark';
+    d.width = 350; d.height = 500;
+    d.title = 'Widget del server Discord de Il Richiamo degli Eterni';
+    d.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts');
+    d.style.border = '0';
+    var riquadro = this.parentNode;
+    riquadro.textContent = '';
+    riquadro.appendChild(d);
+    d.focus();
+  });
+
   document.querySelectorAll('.video-facciata').forEach(function(facciata){
     facciata.addEventListener('click', function(){
       var id = facciata.getAttribute('data-id');
       var start = facciata.getAttribute('data-start');
-      var src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0'
+      var src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0'
         + (start ? '&start=' + start : '')
         + '&origin=' + encodeURIComponent(window.location.origin || 'https://ilrichiamodeglieterni.it');
       var iframe = document.createElement('iframe');
