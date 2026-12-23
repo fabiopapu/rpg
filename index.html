@@ -474,6 +474,7 @@ footer a{color:var(--pergamena-dim)}
 .duello-testo{padding:2.4rem;max-width:34rem}
 .duello-testo h3{font-family:'Cinzel Decorative','Cinzel',serif;font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.15;color:var(--oro-chiaro);margin-bottom:.9rem}
 .duello-testo p{margin-bottom:1rem;text-shadow:0 1px 8px #000}
+.duello-spazio{list-style:none;margin:0 0 1rem;padding:0}.duello-spazio li{margin-bottom:.6rem;padding-left:.9rem;border-left:2px solid var(--oro-chiaro);text-shadow:0 1px 8px #000}
 .duello-azioni{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.5rem}
 .duello-arena{margin-top:1.6rem;border:1px solid var(--bordo);background:#060505}
 .duello-arena iframe{display:block;width:100%;height:min(88vh,860px);border:0}
@@ -850,14 +851,18 @@ footer a{color:var(--pergamena-dim)}
 </section>
 
 <section id="duello" aria-labelledby="titolo-duello">
-  <div class="titolo-sezione"><span class="rombo" aria-hidden="true"></span><h2 id="titolo-duello">Duello di Magia</h2><div class="filo" aria-hidden="true"></div></div>
-  <p class="descrizione-sezione">Lancia gli incantesimi con le tue mani, davanti alla webcam. Si gioca gratis, qui nel browser.</p>
+  <div class="titolo-sezione"><span class="rombo" aria-hidden="true"></span><h2 id="titolo-duello">Duello degli Eterni</h2><div class="filo" aria-hidden="true"></div></div>
+  <p class="descrizione-sezione">Quattro classi, due sfidanti. Combatti con il tuo corpo, davanti alla webcam. Si gioca gratis, qui nel browser.</p>
   <div class="duello-scena" id="duello-scena">
     <div class="duello-luce" aria-hidden="true"><img src="duello-maghi.webp" alt="" width="760" height="1141" loading="lazy"></div>
     <div class="duello-testo">
-      <h3>Due maghi, faccia a faccia</h3>
-      <p>Sfida un amico a distanza con un link, oppure giocate insieme davanti alla stessa webcam. Uno attacca, l'altro ha pochi secondi per alzare la barriera giusta.</p>
-      <p>Palmo e poi pugno: parte la sfera di fuoco. Allarghi le braccia: nasce la bolla di luce.</p>
+      <h3>Scegli la tua classe</h3>
+      <p>Sfida un amico a distanza con un link, oppure giocate insieme davanti alla stessa webcam. Uno attacca, l'altro ha pochi secondi per la difesa giusta.</p>
+      <ul class="duello-spazio">
+        <li><strong>Stregone e Animista:</strong> resta vicino, a circa un metro dalla webcam. Bastano le braccia.</li>
+        <li><strong>Combattente e Sentinella:</strong> allontanati di due o tre metri. La webcam deve vederti dalla testa ai piedi.</li>
+      </ul>
+      <p>Prima volta? Premi «Allenati» nel gioco: una figura ti mostra ogni mossa.</p>
       <div class="duello-azioni">
         <button type="button" class="bottone" id="duello-entra">Entra nell'arena</button>
         <a class="bottone spettro" href="duello.html">A schermo intero</a>
@@ -1020,7 +1025,7 @@ document.getElementById('duello-entra').addEventListener('click', function(){
   var arena = document.getElementById('duello-arena');
   var f = document.createElement('iframe');
   f.src = 'duello.html?dentro';
-  f.title = 'Duello di magia';
+  f.title = 'Duello degli Eterni';
   f.allow = 'camera; autoplay; fullscreen; clipboard-write; web-share';
   var p = document.createElement('p');
   p.setAttribute('role','status');
