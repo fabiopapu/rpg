@@ -461,6 +461,10 @@ footer a{color:var(--pergamena-dim)}
   body{font-size:16.5px}
   .discord-wrap iframe{height:380px}
 }
+/* ---- voti su Amazon ---- */
+.voti-amazon{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem 2rem;margin-top:2rem;padding:1.4rem 1.6rem;border:1px solid var(--bordo);background:var(--abisso-2)}
+.voti-amazon p{margin:0}.voti-amazon .stelle{color:var(--oro-chiaro);font-size:2rem;letter-spacing:.12em;line-height:1}
+.voti-titolo{font-family:'Cinzel',serif;font-weight:700;color:var(--oro-chiaro)}.voti-data{color:var(--pergamena-dim)}
 /* ---- duello di magia ---- */
 #duello{max-width:1320px;scroll-margin-top:0}
 .duello-scena{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;margin-top:1.6rem;min-height:480px;overflow:hidden;border:1px solid var(--bordo);background:#060505}
@@ -862,6 +866,14 @@ footer a{color:var(--pergamena-dim)}
     </div>
   </div>
   <div class="duello-arena" id="duello-arena" hidden></div>
+  <div class="voti-amazon">
+    <p class="stelle" role="img" aria-label="5 stelle su 5">★★★★★</p>
+    <div>
+      <p class="voti-titolo">Il duello nasce da questo manuale</p>
+      <p>5 recensioni su Amazon, tutte a 5 stelle <span class="voti-data">(al 23 dicembre 2026)</span></p>
+    </div>
+    <a class="bottone spettro" href="https://www.amazon.it/richiamo-degli-Eterni-Gioco-Narrativo/dp/B0FH6B84MC" target="_blank" rel="noopener">Leggile su Amazon<span class="visualmente-nascosto"> (si apre in una nuova scheda)</span></a>
+  </div>
 </section>
 
 </main>
