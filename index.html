@@ -452,6 +452,27 @@ footer a{color:var(--pergamena-dim)}
   body{font-size:16.5px}
   .discord-wrap iframe{height:380px}
 }
+/* ---- duello di magia ---- */
+#duello{max-width:1320px;scroll-margin-top:0}
+.duello-scena{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;margin-top:1.6rem;min-height:480px;overflow:hidden;border:1px solid var(--bordo);background:#060505}
+.duello-luce{position:absolute;z-index:-1;inset:0 0 0 38%;background:radial-gradient(ellipse 46% 56% at 38% 40%,#dcebf8 0,#7fa9d2 26%,#2b4562 60%,transparent),radial-gradient(ellipse 46% 58% at 66% 44%,#dbedbb 0,#86b364 26%,#2f4a27 60%,transparent),#060505;-webkit-mask:radial-gradient(ellipse 52% 60% at 52% 46%,#000 44%,transparent);mask:radial-gradient(ellipse 52% 60% at 52% 46%,#000 44%,transparent);isolation:isolate}
+.duello-luce img{position:absolute;left:52%;top:1%;height:112%;width:auto;max-width:none;transform:translateX(-50%);mix-blend-mode:multiply}
+.duello-scena[hidden],.duello-arena[hidden]{display:none}
+.duello-testo{padding:2.4rem;max-width:34rem}
+.duello-testo h3{font-family:'Cinzel Decorative','Cinzel',serif;font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.15;color:var(--oro-chiaro);margin-bottom:.9rem}
+.duello-testo p{margin-bottom:1rem;text-shadow:0 1px 8px #000}
+.duello-azioni{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.5rem}
+.duello-arena{margin-top:1.6rem;border:1px solid var(--bordo);background:#060505}
+.duello-arena iframe{display:block;width:100%;height:min(88vh,860px);border:0}
+.duello-arena p{padding:.7rem 1rem;text-align:center;font-size:.95rem}
+@media (max-width:760px){
+  #duello{scroll-margin-top:3.5rem}
+  .duello-scena{grid-template-columns:1fr;padding-top:300px}
+  .duello-luce{inset:0 0 auto 0;height:340px}
+  .duello-testo{padding:1.4rem}
+  .duello-arena{margin-left:-1rem;margin-right:-1rem}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -475,6 +496,7 @@ footer a{color:var(--pergamena-dim)}
     <a href="#manuale">Manuale</a>
     <a href="#preordine">Pre-ordina</a>
     <a href="#community">Community</a>
+    <a href="#duello">Duello</a>
   </div>
 </nav>
 
@@ -811,6 +833,24 @@ footer a{color:var(--pergamena-dim)}
   </div>
 </section>
 
+<section id="duello" aria-labelledby="titolo-duello">
+  <div class="titolo-sezione"><span class="rombo" aria-hidden="true"></span><h2 id="titolo-duello">Duello di Magia</h2><div class="filo" aria-hidden="true"></div></div>
+  <p class="descrizione-sezione">Lancia gli incantesimi con le tue mani, davanti alla webcam. Si gioca gratis, qui nel browser.</p>
+  <div class="duello-scena" id="duello-scena">
+    <div class="duello-luce" aria-hidden="true"><img src="duello-maghi.webp" alt="" width="760" height="1141" loading="lazy"></div>
+    <div class="duello-testo">
+      <h3>Due maghi, faccia a faccia</h3>
+      <p>Sfida un amico a distanza con un link, oppure giocate insieme davanti alla stessa webcam. Uno attacca, l'altro ha pochi secondi per alzare la barriera giusta.</p>
+      <p>Palmo e poi pugno: parte la sfera di fuoco. Allarghi le braccia: nasce la bolla di luce.</p>
+      <div class="duello-azioni">
+        <button type="button" class="bottone" id="duello-entra">Entra nell'arena</button>
+        <a class="bottone spettro" href="duello.html">A schermo intero</a>
+      </div>
+    </div>
+  </div>
+  <div class="duello-arena" id="duello-arena" hidden></div>
+</section>
+
 </main>
 
 <footer>
@@ -934,5 +974,27 @@ footer a{color:var(--pergamena-dim)}
 })();
 </script>
 
+<script>
+// il duello si carica solo quando qualcuno preme il pulsante; la webcam si accende dopo, dentro il gioco
+document.getElementById('duello-entra').addEventListener('click', function(){
+  var arena = document.getElementById('duello-arena');
+  var f = document.createElement('iframe');
+  f.src = 'duello.html?dentro';
+  f.title = 'Duello di magia';
+  f.allow = 'camera; autoplay; fullscreen; clipboard-write; web-share';
+  var p = document.createElement('p');
+  p.setAttribute('role','status');
+  p.textContent = "Apro l'arena. La prima volta serve qualche secondo.";
+  f.addEventListener('load', function(){ p.remove(); });
+  arena.append(p, f);
+  arena.hidden = false;
+  document.getElementById('duello-scena').hidden = true;
+  var alto = document.querySelector('nav').offsetHeight + 8;
+  arena.style.scrollMarginTop = alto + 'px';
+  f.style.height = Math.max(460, Math.min(860, window.innerHeight - alto - 12)) + 'px';
+  arena.scrollIntoView({block:'start'});
+  f.focus();
+});
+</script>
 </body>
 </html>
